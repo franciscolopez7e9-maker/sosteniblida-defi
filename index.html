@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReMòbil — Panel de Sostenibilidad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════ HEADER ══════════════════ -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">♻</div>
+      <div class="brand-text">
+        <span class="brand-name">ReMòbil</span>
+        <span class="brand-sub">Panel de Sostenibilidad · Simulador de Decisiones</span>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="panel">Panel de Control</button>
+      <button class="tab-btn" data-tab="comparador">Comparador</button>
+    </nav>
+
+    <span class="header-meta">1708 · Sostenibilitat Aplicada · ITB 2025/26</span>
+  </header>
+
+  <!-- ══════════════════ CRISIS BAR ══════════════════ -->
+  <div class="crisis-bar">
+    <span class="crisis-bar-label">Situaciones de crisis:</span>
+    <div class="crisis-chips">
+      <button class="crisis-chip" data-crisis="energia">⚡ Precio energía</button>
+      <button class="crisis-chip" data-crisis="reputacional">📰 Crisis reputacional</button>
+      <button class="crisis-chip" data-crisis="leyes">⚖ Leyes ambientales</button>
+      <button class="crisis-chip" data-crisis="transporte">🚚 Subida transporte</button>
+      <button class="crisis-chip" data-crisis="consumidores">📣 Presión consumidores</button>
+      <button class="crisis-chip" data-crisis="laborales">✊ Prob. laborales</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════ CRISIS ALERT ══════════════════ -->
+  <div class="crisis-alert hidden" id="crisisAlert">
+    <div class="crisis-alert-inner">
+      <div class="crisis-col">
+        <p class="crisis-alert-title" id="crisisTitle"></p>
+        <ul class="crisis-impacts" id="crisisImpacts"></ul>
+      </div>
+      <div class="crisis-col">
+        <p class="crisis-resp-label">Decisión recomendada</p>
+        <div class="crisis-resp-box" id="crisisResponse"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ TAB: PANEL ══════════════════ -->
+  <main class="tab-content active" id="tab-panel">
+    <div class="app-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <p class="sidebar-heading">Decisiones estratégicas</p>
+
+        <!-- HIP A -->
+        <div class="ctrl-card" id="ctrl-a">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-a">A</span>
+            <span class="ctrl-name">Canibalización interna</span>
+          </div>
+          <p class="ctrl-desc">% de irreparables desguazados para obtener piezas propias</p>
+          <div class="slider-row">
+            <input type="range" id="canibalizacion" min="0" max="40" step="5" value="0">
+            <span class="slider-val" id="val-canib">0%</span>
+          </div>
+          <div class="slider-ticks"><span>0% — todo externo</span><span>40% — objetivo</span></div>
+        </div>
+
+        <!-- HIP B -->
+        <div class="ctrl-card" id="ctrl-b">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-b">B</span>
+            <span class="ctrl-name">Transporte de entrega</span>
+          </div>
+          <p class="ctrl-desc">Logística de último kilómetro en Barcelona</p>
+          <div class="seg-group">
+            <button class="seg-btn active" data-group="transporte" data-val="diesel">🚛 Diésel</button>
+            <button class="seg-btn" data-group="transporte" data-val="electrico">🔋 Eléctrico</button>
+            <button class="seg-btn" data-group="transporte" data-val="bicicleta">🚲 Bicicleta</button>
+          </div>
+        </div>
+
+        <!-- HIP C -->
+        <div class="ctrl-card" id="ctrl-c">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-c">C</span>
+            <span class="ctrl-name">Programa social</span>
+          </div>
+          <p class="ctrl-desc">10% de unidades a entidades sociales con 70% descuento</p>
+          <label class="toggle-wrap">
+            <span class="toggle-label">Activar acuerdo con entidad social</span>
+            <span class="toggle">
+              <input type="checkbox" id="programaSocial">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </span>
+          </label>
+        </div>
+
+        <!-- HIP D -->
+        <div class="ctrl-card" id="ctrl-d">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-d">D</span>
+            <span class="ctrl-name">Volumen de ventas</span>
+          </div>
+          <p class="ctrl-desc">Unidades reacondicionadas vendidas al mes</p>
+          <div class="slider-row">
+            <input type="range" id="unidades" min="100" max="200" step="10" value="100">
+            <span class="slider-val" id="val-unid">100</span>
+          </div>
+          <div class="slider-ticks"><span>100 ud/mes</span><span>200 ud/mes</span></div>
+        </div>
+
+        <!-- HIP E -->
+        <div class="ctrl-card" id="ctrl-e">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-e">E</span>
+            <span class="ctrl-name">Proveedor de piezas</span>
+          </div>
+          <p class="ctrl-desc">Origen de las piezas compradas externamente</p>
+          <div class="seg-group">
+            <button class="seg-btn active" data-group="proveedor" data-val="asiatico">🌏 Asiático</button>
+            <button class="seg-btn" data-group="proveedor" data-val="local">🇪🇸 Local/EU</button>
+          </div>
+        </div>
+
+        <!-- HIP F -->
+        <div class="ctrl-card" id="ctrl-f">
+          <div class="ctrl-top">
+            <span class="hyp-tag tag-f">F</span>
+            <span class="ctrl-name">Salario técnicos</span>
+          </div>
+          <p class="ctrl-desc">Salario bruto mensual de los técnicos de reparación</p>
+          <div class="seg-group">
+            <button class="seg-btn active" data-group="salario" data-val="minimo">🔴 1.134€</button>
+            <button class="seg-btn" data-group="salario" data-val="medio">🟡 1.400€</button>
+            <button class="seg-btn" data-group="salario" data-val="justo">🟢 1.600€</button>
+          </div>
+        </div>
+
+      </aside><!-- /sidebar -->
+
+      <!-- KPI PANEL -->
+      <section class="kpi-panel">
+
+        <div class="kpi-grid">
+
+          <!-- RAEE -->
+          <div class="kpi-card" id="card-raee" data-color="green">
+            <div class="kpi-head">
+              <span class="kpi-label">Residuos RAEE</span>
+              <span class="kpi-badge badge-env">Ambiental + Eco</span>
+            </div>
+            <div class="kpi-number" id="raee-kg">100</div>
+            <div class="kpi-unit">kg/mes enviados al gestor externo</div>
+            <div class="kpi-sub" id="raee-coste">50,0 €/mes</div>
+            <div class="kpi-delta" id="raee-delta"><span class="neu">— Situación inicial</span></div>
+            <div class="kpi-track"><div class="kpi-fill" id="raee-bar" style="width:100%"></div></div>
+          </div>
+
+          <!-- CO2 -->
+          <div class="kpi-card" id="card-co2" data-color="teal">
+            <div class="kpi-head">
+              <span class="kpi-label">CO₂ evitado</span>
+              <span class="kpi-badge badge-env">Ambiental</span>
+            </div>
+            <div class="kpi-number" id="co2-val">6.300</div>
+            <div class="kpi-unit">kg CO₂ equivalente evitados/mes</div>
+            <div class="kpi-sub" id="co2-logist">Logística: −50 kg CO₂</div>
+            <div class="kpi-delta" id="co2-delta"><span class="neu">— Situación inicial</span></div>
+            <div class="kpi-track"><div class="kpi-fill" id="co2-bar" style="width:50%"></div></div>
+          </div>
+
+          <!-- AGUA -->
+          <div class="kpi-card" id="card-agua" data-color="blue">
+            <div class="kpi-head">
+              <span class="kpi-label">Agua y materias primas</span>
+              <span class="kpi-badge badge-env">Ambiental</span>
+            </div>
+            <div class="kpi-number" id="agua-val">7,65M</div>
+            <div class="kpi-unit">litros de agua ahorrados/mes</div>
+            <div class="kpi-sub" id="materias-val">Materias primas: 25.100 kg/mes</div>
+            <div class="kpi-delta" id="agua-delta"><span class="neu">— Situación inicial</span></div>
+            <div class="kpi-track"><div class="kpi-fill" id="agua-bar" style="width:50%"></div></div>
+          </div>
+
+          <!-- MARGEN -->
+          <div class="kpi-card" id="card-margen" data-color="blue">
+            <div class="kpi-head">
+              <span class="kpi-label">Margen neto</span>
+              <span class="kpi-badge badge-eco">Económico</span>
+            </div>
+            <div class="kpi-number" id="margen-val">18,0</div>
+            <div class="kpi-unit">€ por unidad vendida</div>
+            <div class="kpi-sub" id="margen-total">1.800 €/mes</div>
+            <div class="kpi-delta" id="margen-delta"><span class="neu">— Situación inicial</span></div>
+            <div class="kpi-track"><div class="kpi-fill" id="margen-bar" style="width:55%"></div></div>
+          </div>
+
+          <!-- REPUTACIÓN (wide) -->
+          <div class="kpi-card kpi-wide" id="card-rep" data-color="purple">
+            <div class="kpi-head">
+              <span class="kpi-label">Reputación e Impacto Social</span>
+              <span class="kpi-badge badge-soc">Social</span>
+            </div>
+            <div class="rep-layout">
+              <div class="rep-score">
+                <div class="kpi-number" id="rep-val">5,0</div>
+                <div class="kpi-unit">puntos / 10</div>
+              </div>
+              <div class="rep-visual">
+                <div class="rep-bars" id="rep-bars"></div>
+                <div class="kpi-delta" id="rep-delta" style="margin-top:.4rem"><span class="neu">— Sin marca, sin programa social</span></div>
+              </div>
+              <div class="rep-social">
+                <div class="social-num" id="social-personas">0</div>
+                <div class="social-lbl">personas/mes<br>beneficiadas</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /kpi-grid -->
+
+        <!-- ODS -->
+        <div class="ods-section">
+          <p class="section-label">Objetivos de Desarrollo Sostenible — estado actual</p>
+          <div class="ods-grid" id="ods-grid"></div>
+        </div>
+
+      </section>
+
+    </div><!-- /app-layout -->
+  </main>
+
+  <!-- ══════════════════ TAB: COMPARADOR ══════════════════ -->
+  <main class="tab-content" id="tab-comparador">
+    <div class="comp-layout">
+
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <span class="comp-title">Situación inicial</span>
+          <span class="comp-badge badge-red">Base</span>
+        </div>
+        <div class="comp-row"><span>Canibalización</span><strong>0%</strong></div>
+        <div class="comp-row"><span>Transporte</span><strong>Diésel</strong></div>
+        <div class="comp-row"><span>Programa social</span><strong>No</strong></div>
+        <div class="comp-row"><span>Proveedor</span><strong>Asiático</strong></div>
+        <div class="comp-row"><span>Salario técnicos</span><strong>1.134 €/mes</strong></div>
+        <div class="comp-row"><span>Unidades/mes</span><strong>100</strong></div>
+        <div class="comp-sep"></div>
+        <div class="comp-row"><span>RAEE externo</span><strong class="c-red">100 kg → 50 €/mes</strong></div>
+        <div class="comp-row"><span>CO₂ evitado/mes</span><strong class="c-teal">~6.300 kg</strong></div>
+        <div class="comp-row"><span>Agua ahorrada</span><strong class="c-blue">~7.654.000 L</strong></div>
+        <div class="comp-row"><span>Margen neto/ud</span><strong>~18 €</strong></div>
+        <div class="comp-row"><span>Margen total/mes</span><strong>~1.800 €</strong></div>
+        <div class="comp-row"><span>Reputación</span><strong>5 / 10</strong></div>
+        <div class="comp-row"><span>Impacto social</span><strong>0 personas/mes</strong></div>
+      </div>
+
+      <div class="comp-vs">VS</div>
+
+      <div class="comp-card">
+        <div class="comp-card-header">
+          <span class="comp-title">Escenario actual</span>
+          <span class="comp-badge badge-teal">Decisiones activas</span>
+        </div>
+        <div class="comp-row"><span>Canibalización</span><strong id="c-canib">0%</strong></div>
+        <div class="comp-row"><span>Transporte</span><strong id="c-trans">Diésel</strong></div>
+        <div class="comp-row"><span>Programa social</span><strong id="c-social">No</strong></div>
+        <div class="comp-row"><span>Proveedor</span><strong id="c-prov">Asiático</strong></div>
+        <div class="comp-row"><span>Salario técnicos</span><strong id="c-sal">1.134 €/mes</strong></div>
+        <div class="comp-row"><span>Unidades/mes</span><strong id="c-unid">100</strong></div>
+        <div class="comp-sep"></div>
+        <div class="comp-row"><span>RAEE externo</span><strong id="c-raee" class="c-red">—</strong></div>
+        <div class="comp-row"><span>CO₂ evitado/mes</span><strong id="c-co2" class="c-teal">—</strong></div>
+        <div class="comp-row"><span>Agua ahorrada</span><strong id="c-agua" class="c-blue">—</strong></div>
+        <div class="comp-row"><span>Margen neto/ud</span><strong id="c-margen">—</strong></div>
+        <div class="comp-row"><span>Margen total/mes</span><strong id="c-margen-total">—</strong></div>
+        <div class="comp-row"><span>Reputación</span><strong id="c-rep">—</strong></div>
+        <div class="comp-row"><span>Impacto social</span><strong id="c-impacto">—</strong></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ══════════════════ STATUS BAR ══════════════════ -->
+  <footer class="statusbar">
+    <div class="sb-item"><span class="sb-dot" id="dot-raee"></span>RAEE: <strong id="sb-raee">100 kg</strong></div>
+    <div class="sb-item"><span class="sb-dot" id="dot-co2"></span>CO₂: <strong id="sb-co2">6.300 kg</strong></div>
+    <div class="sb-item"><span class="sb-dot" id="dot-margen"></span>Margen: <strong id="sb-margen">18 €/ud</strong></div>
+    <div class="sb-item"><span class="sb-dot" id="dot-rep"></span>Reputación: <strong id="sb-rep">5,0/10</strong></div>
+    <div class="sb-item sb-right">Crisis activas: <strong id="sb-crisis">Ninguna</strong></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
